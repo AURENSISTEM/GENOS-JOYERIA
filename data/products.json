@@ -1,0 +1,68 @@
+{
+  "products": [
+    {
+      "id": "nodo",
+      "name": "Nodo",
+      "code": "G–01",
+      "category": "tejidas",
+      "differentiator": "Cuentas distribuidas a ambos lados",
+      "cord": "#65695c",
+      "beadCount": 25,
+      "accent": 1,
+      "accentStyle": "distributed",
+      "description": "Trama oliva con acentos dorados distribuidos. Un perfil sobrio para integrar al uso diario.",
+      "image": "",
+      "imageAlt": "",
+      "isConcept": true,
+      "published": true
+    },
+    {
+      "id": "eje",
+      "name": "Eje",
+      "code": "G–02",
+      "category": "clasicas",
+      "differentiator": "Tres cuentas al frente",
+      "cord": "#8b8172",
+      "beadCount": 21,
+      "accent": 3,
+      "accentStyle": "front",
+      "description": "Tres cuentas doradas forman un punto focal sobre una línea de tejido limpio.",
+      "image": "",
+      "imageAlt": "",
+      "isConcept": true,
+      "published": true
+    },
+    {
+      "id": "trama",
+      "name": "Trama",
+      "code": "G–03",
+      "category": "tejidas",
+      "differentiator": "Tejido natural con cuentas espaciadas",
+      "cord": "#aaa18e",
+      "beadCount": 27,
+      "accent": 1,
+      "accentStyle": "distributed",
+      "description": "Cordón de tono natural y tejido protagonista, con una composición ligera y textural.",
+      "image": "",
+      "imageAlt": "",
+      "isConcept": true,
+      "published": true
+    },
+    {
+      "id": "pulso",
+      "name": "Pulso",
+      "code": "G–04",
+      "category": "clasicas",
+      "differentiator": "Cinco cuentas al frente",
+      "cord": "#777a70",
+      "beadCount": 23,
+      "accent": 5,
+      "accentStyle": "front",
+      "description": "Una secuencia de acentos dorados al frente crea contraste sobre el cordón gris oliva.",
+      "image": "",
+      "imageAlt": "",
+      "isConcept": true,
+      "published": true
+    }
+  ]
+}
