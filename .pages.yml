@@ -1,0 +1,80 @@
+media:
+  input: assets/products
+  output: /assets/products
+
+content:
+  - name: catalogo
+    label: Catálogo GENOS
+    type: file
+    path: data/products.json
+    format: json
+    fields:
+      - name: products
+        label: Productos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name} · {fields.code}"
+        fields:
+          - name: id
+            label: Identificador interno
+            type: uuid
+            hidden: true
+          - name: name
+            label: Nombre de la pieza
+            type: string
+            required: true
+          - name: category
+            label: Categoría
+            type: select
+            required: true
+            options:
+              values:
+                - { value: anillos-tejidos, label: Anillos tejidos }
+                - { value: pulseras-tejidas, label: Pulseras tejidas }
+                - { value: pulseras-ninos, label: Pulseras para niños }
+                - { value: pulseras-bebes, label: Pulseras para bebés }
+                - { value: pulseras-parejas, label: Pulseras para parejas }
+          - name: code
+            label: Código de referencia
+            type: string
+            required: true
+            description: "Ejemplo: G–05. Mantén un código único para cada pieza."
+          - name: description
+            label: Descripción corta
+            type: text
+            required: true
+            description: "Una o dos frases para presentar la pieza en el catálogo."
+          - name: materials
+            label: Materiales
+            type: string
+            description: "Declara solo los materiales confirmados para esta pieza."
+          - name: measurements
+            label: Medidas o talla
+            type: string
+            description: "Ejemplo: talla ajustable o diámetro interior en mm."
+          - name: differentiator
+            label: Detalle que distingue la pieza
+            type: string
+          - name: image
+            label: Fotografía principal
+            type: image
+            description: "Sube una fotografía propia. Se guarda en assets/products y reemplaza la ilustración en la página."
+          - name: imageAlt
+            label: Descripción de la fotografía
+            type: string
+            description: "Describe brevemente la pieza en la foto para lectores de pantalla."
+          - name: published
+            label: Visible en la página
+            type: boolean
+            default: true
+          - name: isConcept
+            label: Es un diseño conceptual
+            type: boolean
+            default: false
+            description: "Actívalo si la pieza todavía es una propuesta y no representa disponibilidad real."
+
+settings:
+  content:
+    merge: true

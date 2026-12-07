@@ -4,9 +4,9 @@ Vitrina digital adaptable para presentar la identidad y las piezas de GENOS. Con
 
 ## Administrar el catálogo
 
-La página carga las fichas desde `data/products.json`. El proyecto incluye `.pages.yml`, la configuración que Pages CMS usa para editar ese archivo. Desde el panel podrás agregar, modificar, reordenar y ocultar productos, editar su información y subir fotografías. Las fotos se guardan en `assets/products/` y sus rutas se muestran en el catálogo.
+La página carga las fichas desde `data/products.json`. El proyecto incluye `.pages.yml`, la configuración que Pages CMS usa para editar ese archivo. Desde el panel podrás agregar, modificar, reordenar y ocultar productos, elegir entre anillos tejidos, pulseras tejidas, pulseras infantiles, pulseras para bebés o para parejas, editar materiales y medidas, y subir fotografías. Las fotos se guardan en `assets/products/` y sus rutas se muestran en el catálogo.
 
-Los conceptos iniciales están marcados como diseños conceptuales. Desactiva esa opción cuando la ficha represente una pieza real; sube su fotografía si quieres reemplazar la ilustración. «Mostrar en el catálogo» permite ocultar una ficha sin borrarla.
+El panel genera un identificador interno para cada nueva ficha. Los conceptos iniciales están marcados como diseños conceptuales. Desactiva esa opción cuando la ficha represente una pieza real; sube su fotografía si quieres reemplazar la ilustración. «Visible en la página» permite ocultar una ficha sin borrarla.
 
 ## Conectar Pages CMS
 
