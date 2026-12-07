@@ -1,0 +1,89 @@
+media:
+  input: assets/products
+  output: /assets/products
+
+content:
+  - name: catalogo
+    label: Catálogo GENOS
+    type: file
+    path: data/products.json
+    format: json
+    fields:
+      - name: products
+        label: Productos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.name} · {fields.code}"
+        fields:
+          - name: id
+            label: Identificador corto
+            type: string
+            required: true
+            description: "Solo letras minúsculas, números y guiones. Ejemplo: pulsera-nudo."
+            pattern: "^[a-z0-9-]+$"
+          - name: name
+            label: Nombre de la pieza
+            type: string
+            required: true
+          - name: code
+            label: Código de referencia
+            type: string
+            required: true
+          - name: category
+            label: Tipo de diseño
+            type: select
+            required: true
+            options:
+              values:
+                - { value: clasicas, label: Acentos centrales }
+                - { value: tejidas, label: Tejido protagonista }
+          - name: differentiator
+            label: Detalle que distingue la pieza
+            type: string
+          - name: description
+            label: Descripción
+            type: text
+            required: true
+          - name: image
+            label: Fotografía de la pieza
+            type: image
+            description: "Sube una foto propia. Si no hay foto, la web muestra la ilustración de referencia."
+          - name: imageAlt
+            label: Descripción de la fotografía
+            type: string
+            description: "Describe brevemente lo que se ve para personas que usan lectores de pantalla."
+          - name: published
+            label: Mostrar en el catálogo
+            type: boolean
+            default: true
+          - name: isConcept
+            label: Es un diseño conceptual
+            type: boolean
+            default: false
+            description: "Activa esta opción mientras la pieza sea solo una propuesta y no represente disponibilidad real."
+          - name: cord
+            label: Color del tejido para la ilustración
+            type: string
+            default: "#65695c"
+            pattern: "^#[0-9a-fA-F]{6}$"
+          - name: beadCount
+            label: Cantidad de cuentas en la ilustración
+            type: number
+            default: 24
+          - name: accent
+            label: Acentos dorados en la ilustración
+            type: number
+            default: 3
+          - name: accentStyle
+            label: Ubicación de los acentos en la ilustración
+            type: select
+            options:
+              values:
+                - { value: front, label: Al frente }
+                - { value: distributed, label: Distribuidos }
+
+settings:
+  content:
+    merge: true
