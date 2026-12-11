@@ -81,13 +81,26 @@ function safeSvgId(value) {
 function productImage(piece) {
   const source = String(piece.image || "").trim();
   if (!source) return "";
-  const isLocalAsset = source.startsWith("/assets/products/") || (source.startsWith("assets/products/") && !source.includes(".."));
-  let safeSource = isLocalAsset ? source : "";
+
+  const relativeSource = source.replace(/^\/+/, "");
+  const isLocalAsset =
+    relativeSource.startsWith("assets/products/") &&
+    !relativeSource.split("/").includes("..");
+
+  let safeSource = isLocalAsset ? relativeSource : "";
+
   if (!safeSource && /^https:\/\//i.test(source)) {
-    try { const url = new URL(source); if (url.protocol === "https:") safeSource = url.href; } catch { /* ignore invalid URLs */ }
+    try {
+      const url = new URL(source);
+      if (url.protocol === "https:") safeSource = url.href;
+    } catch {
+      /* ignore invalid URLs */
+    }
   }
   if (!safeSource) return "";
-  const alt = escapeHTML(piece.imageAlt || `Fotografía de ${piece.name}, pieza GENOS`);
+  const alt = escapeHTML(
+    piece.imageAlt || `Fotografía de ${piece.name}, pieza GENOS`
+  );
   return `<img class="product-art product-photo" src="${escapeHTML(safeSource)}" alt="${alt}" loading="lazy" />`;
 }
 function productVisual(piece, large = false) {
