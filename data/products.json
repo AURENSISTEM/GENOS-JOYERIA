@@ -1,0 +1,17 @@
+{
+  "products": [
+    {
+      "id": "35d4b266-dee2-4d92-a286-8ba8c2a3290d",
+      "name": "Colección origen ",
+      "category": "pulseras",
+      "code": "0109",
+      "description": "Esta es nuestra primera colección de pulseras echas completamente a mano y con oro de 18k ",
+      "materials": "Hilo premium esferas de poliéster y perlas en oro de 18k ",
+      "measurements": "Para adultos y niños ",
+      "differentiator": "Color verde oliva ",
+      "image": "/assets/products/9AC88FAA-8711-4866-ABDC-8E5CD95CBA3A.png",
+      "published": true,
+      "isConcept": true
+    }
+  ]
+}
