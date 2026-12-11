@@ -4,7 +4,7 @@ Vitrina digital adaptable para presentar la identidad y las piezas de GENOS. Con
 
 ## Administrar el catálogo
 
-La página carga las fichas desde `data/products.json`. El proyecto incluye `.pages.yml`, la configuración que Pages CMS usa para editar ese archivo. Desde el panel podrás agregar, modificar, reordenar y ocultar productos, elegir entre anillos tejidos, pulseras tejidas, pulseras infantiles, pulseras para bebés o para parejas, editar materiales y medidas, y subir fotografías. Las fotos se guardan en `assets/products/` y sus rutas se muestran en el catálogo.
+La página carga las fichas desde `data/products.json`. El proyecto incluye `.pages.yml`, la configuración que Pages CMS usa para editar ese archivo. Desde el panel podrás agregar, modificar, reordenar y ocultar productos, elegir entre Anillos, Pulseras, Infantil o Parejas, editar materiales y medidas, y subir fotografías. Las fotos se guardan en `assets/products/` y sus rutas se muestran en el catálogo.
 
 El panel genera un identificador interno para cada nueva ficha. Los conceptos iniciales están marcados como diseños conceptuales. Desactiva esa opción cuando la ficha represente una pieza real; sube su fotografía si quieres reemplazar la ilustración. «Visible en la página» permite ocultar una ficha sin borrarla.
 
@@ -24,15 +24,18 @@ El catálogo lee `data/products.json` con `fetch`. Abre la web desde el alojamie
 
 ## Interacciones existentes
 
-- Filtros por tipo de diseño, búsqueda y favoritos guardados en el navegador.
+- Carrusel de seis imágenes de inspiración con controles manuales y pausa.
+- Filtros por Anillos, Pulseras, Infantil y Parejas, búsqueda y favoritos guardados en el navegador.
 - Fichas ampliadas, menú móvil y guía de cuidado.
 - Contacto fijo con selector de dos líneas de WhatsApp, correo e Instagram.
 - Diseño adaptable, controles táctiles y etiquetas accesibles.
+- Tarjeta para compartir en WhatsApp y redes, con logo, foto, título y descripción.
 
 ## Antes de publicarlo
 
 - Sustituye las fotos e ilustraciones de referencia por fotografías reales de las piezas.
 - Confirma materiales, medidas, descripciones y disponibilidad antes de presentar una pieza como real.
 - Verifica los canales comerciales de contacto.
+- La tarjeta social usa la URL pública de GitHub Pages configurada en `index.html`; tras subir los cambios, WhatsApp puede tardar en actualizar una vista previa que ya tenga en caché.
 
 Los canales están al inicio de `script.js`. El logo es `assets/genos-logo-original.png`; los cuatro productos iniciales están en `data/products.json`.
