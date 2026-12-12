@@ -1,6 +1,24 @@
 media:
-  input: assets/products
-  output: /assets/products
+  - name: productos
+    label: Fotografías de productos
+    input: assets/products
+    output: /assets/products
+    extensions: [jpg, jpeg, png, webp]
+  - name: hero
+    label: Imágenes del inicio
+    input: assets/hero
+    output: /assets/hero
+    extensions: [jpg, jpeg, png, webp]
+  - name: promociones
+    label: Imágenes de promociones
+    input: assets/promotions
+    output: /assets/promotions
+    extensions: [jpg, jpeg, png, webp]
+  - name: sitio
+    label: Fotografías editoriales del sitio
+    input: assets
+    output: /assets
+    extensions: [jpg, jpeg, png, webp]
 
 content:
   - name: catalogo
@@ -40,6 +58,12 @@ content:
             type: string
             required: true
             description: "Ejemplo: G–05. Mantén un código único para cada pieza."
+          - name: price
+            label: Precio (COP)
+            type: number
+            options:
+              min: 1
+            description: "Opcional. Escribe el precio confirmado en pesos colombianos. Déjalo vacío hasta definirlo."
           - name: description
             label: Descripción corta
             type: text
@@ -52,14 +76,18 @@ content:
           - name: measurements
             label: Medidas o talla
             type: string
-            description: "Para anillos usa talla o diámetro; para pulseras, largo o contorno. En Infantil, especifica el rango de edad si hace falta."
+            description: "Para anillos usa talla o diámetro; para pulseras, largo o contorno."
           - name: differentiator
             label: Detalle que distingue la pieza
             type: string
           - name: image
             label: Fotografía principal
             type: image
-            description: "Sube una fotografía propia. Se guarda en assets/products y reemplaza la ilustración en la página."
+            options:
+              media: productos
+              path: assets/products
+              extensions: [jpg, jpeg, png, webp]
+            description: "Sube una fotografía propia. Se guarda en assets/products."
           - name: imageAlt
             label: Descripción de la fotografía
             type: string
@@ -67,12 +95,221 @@ content:
           - name: published
             label: Visible en la página
             type: boolean
-            default: true
+            default: false
+            description: "Déjalo apagado para guardar la ficha como borrador hasta que la colección esté lista."
           - name: isConcept
             label: Es un diseño conceptual
             type: boolean
             default: false
             description: "Actívalo si la pieza todavía es una propuesta y no representa disponibilidad real."
+
+  - name: portada
+    label: Hero y promociones
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: heroSlides
+        label: Imágenes del Hero
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{fields.caption}"
+        fields:
+          - name: image
+            label: Imagen para escritorio
+            type: image
+            required: true
+            options:
+              media: hero
+              path: assets/hero
+              extensions: [jpg, jpeg, png, webp]
+          - name: mobileImage
+            label: Imagen opcional para celular
+            type: image
+            options:
+              media: hero
+              path: assets/hero
+              extensions: [jpg, jpeg, png, webp]
+            description: "Si no eliges una, se adaptará la imagen de escritorio."
+          - name: alt
+            label: Texto alternativo
+            type: string
+            required: true
+          - name: caption
+            label: Texto breve bajo la imagen
+            type: string
+      - name: content
+        label: Textos, contacto y guía de cuidado
+        type: object
+        fields:
+          - { name: announcementFirst, label: Frase superior 1, type: string }
+          - { name: announcementSecond, label: Frase superior 2, type: string }
+          - name: hero
+            label: Portada principal
+            type: object
+            fields:
+              - { name: kicker, label: Texto pequeño, type: string }
+              - { name: title, label: Título, type: string }
+              - { name: accent, label: Título destacado, type: string }
+              - { name: description, label: Descripción, type: text }
+              - { name: primaryLabel, label: Texto del botón principal, type: string }
+              - { name: primaryLink, label: Enlace del botón principal, type: string }
+              - { name: secondaryLabel, label: Texto del enlace secundario, type: string }
+              - { name: secondaryLink, label: Enlace secundario, type: string }
+          - name: catalog
+            label: Presentación del catálogo
+            type: object
+            fields:
+              - { name: kicker, label: Texto pequeño, type: string }
+              - { name: title, label: Título, type: string }
+              - { name: accent, label: Título destacado, type: string }
+              - { name: description, label: Descripción, type: text }
+          - name: craft
+            label: Materiales y oficio
+            type: object
+            fields:
+              - { name: kicker, label: Texto pequeño, type: string }
+              - { name: title, label: Título, type: string }
+              - { name: accent, label: Título destacado, type: string }
+              - { name: paragraphOne, label: Primer párrafo, type: text }
+              - { name: paragraphTwo, label: Segundo párrafo, type: text }
+              - { name: linkLabel, label: Texto del enlace, type: string }
+              - name: image
+                label: Fotografía de oficio
+                type: image
+                options:
+                  media: sitio
+                  path: assets
+                  extensions: [jpg, jpeg, png, webp]
+              - { name: imageAlt, label: Descripción de la fotografía, type: string }
+              - { name: imageLabel, label: Texto sobre la fotografía, type: string }
+          - name: designs
+            label: Atributos de diseño
+            type: object
+            fields:
+              - { name: kicker, label: Texto pequeño, type: string }
+              - { name: title, label: Título, type: string }
+              - { name: accent, label: Título destacado, type: string }
+              - name: cards
+                label: Atributos
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.title}"
+                fields:
+                  - { name: title, label: Título, type: string }
+                  - { name: text, label: Descripción, type: text }
+          - name: care
+            label: Información y guía de cuidado
+            type: object
+            fields:
+              - { name: kicker, label: Texto pequeño, type: string }
+              - { name: title, label: Título, type: string }
+              - { name: accent, label: Título destacado, type: string }
+              - { name: text, label: Descripción, type: text }
+              - { name: buttonLabel, label: Texto del botón, type: string }
+              - { name: dialogKicker, label: Texto pequeño de la guía, type: string }
+              - { name: dialogTitle, label: Título de la guía, type: string }
+              - { name: dialogAccent, label: Título destacado de la guía, type: string }
+              - { name: dialogNote, label: Nota al pie de la guía, type: text }
+              - name: tips
+                label: Recomendaciones
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.title}"
+                fields:
+                  - { name: title, label: Título, type: string }
+                  - { name: text, label: Recomendación, type: text }
+          - name: contact
+            label: Contacto
+            type: object
+            fields:
+              - { name: kicker, label: Texto pequeño, type: string }
+              - { name: title, label: Título, type: string }
+              - { name: accent, label: Título destacado, type: string }
+              - { name: text, label: Descripción, type: text }
+              - { name: whatsappLine1, label: Línea de WhatsApp 1, type: string }
+              - { name: whatsappLine2, label: Línea de WhatsApp 2, type: string }
+              - { name: email, label: Correo, type: string }
+              - { name: instagram, label: Instagram, type: string }
+          - name: closing
+            label: Cierre de página
+            type: object
+            fields:
+              - { name: kicker, label: Texto pequeño, type: string }
+              - { name: title, label: Título, type: string }
+              - { name: accent, label: Título destacado, type: string }
+              - { name: buttonLabel, label: Texto del botón, type: string }
+              - { name: buttonLink, label: Enlace del botón, type: string }
+          - name: footer
+            label: Pie de página
+            type: object
+            fields:
+              - { name: brandCopyFirst, label: Primera línea, type: string }
+              - { name: brandCopySecond, label: Segunda línea, type: string }
+              - { name: note, label: Nota final, type: string }
+      - name: promotion
+        label: Ventana de promoción
+        type: object
+        fields:
+          - name: enabled
+            label: Mostrar promoción
+            type: boolean
+            default: false
+          - name: type
+            label: Tipo de anuncio
+            type: select
+            options:
+              values:
+                - { value: promocion, label: Promoción }
+                - { value: coleccion, label: Nueva colección }
+                - { value: evento, label: Evento }
+          - name: title
+            label: Título
+            type: string
+          - name: body
+            label: Texto
+            type: text
+          - name: image
+            label: Imagen
+            type: image
+            options:
+              media: promociones
+              path: assets/promotions
+              extensions: [jpg, jpeg, png, webp]
+          - name: imageAlt
+            label: Descripción de la imagen
+            type: string
+          - name: buttonLabel
+            label: Texto del botón
+            type: string
+          - name: buttonLink
+            label: Enlace del botón
+            type: string
+            description: "Usa una sección de la página, por ejemplo #catalogo, o una URL https segura."
+          - name: startDate
+            label: Fecha de inicio
+            type: date
+          - name: endDate
+            label: Fecha de cierre
+            type: date
+          - name: delaySeconds
+            label: Segundos antes de mostrar
+            type: number
+            options:
+              min: 1
+              max: 30
+          - name: frequencyDays
+            label: Días antes de volver a mostrar
+            type: number
+            options:
+              min: 1
+              max: 60
 
 settings:
   content:

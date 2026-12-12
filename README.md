@@ -4,9 +4,15 @@ Vitrina digital adaptable para presentar la identidad y las piezas de GENOS. Con
 
 ## Administrar el catálogo
 
-La página carga las fichas desde `data/products.json`. El proyecto incluye `.pages.yml`, la configuración que Pages CMS usa para editar ese archivo. Desde el panel podrás agregar, modificar, reordenar y ocultar productos, elegir entre Anillos, Pulseras, Infantil o Parejas, editar materiales y medidas, y subir fotografías. Las fotos se guardan en `assets/products/` y sus rutas se muestran en el catálogo.
+La página carga las fichas desde `data/products.json`. Desde Pages CMS puedes agregar, reordenar y ocultar productos, elegir su categoría, editar materiales y medidas, subir fotografías e ingresar un precio confirmado en COP. Las nuevas fichas quedan ocultas por defecto; activa «Visible en la página» cuando estén listas para publicar. Los precios son opcionales y solo aparecen cuando se han ingresado.
 
-El panel genera un identificador interno para cada nueva ficha. Los conceptos iniciales están marcados como diseños conceptuales. Desactiva esa opción cuando la ficha represente una pieza real; sube su fotografía si quieres reemplazar la ilustración. «Visible en la página» permite ocultar una ficha sin borrarla.
+El panel genera un identificador interno para cada nueva ficha. Los conceptos iniciales están marcados como diseños conceptuales. Desactiva esa opción cuando la ficha represente una pieza real; sube su fotografía si quieres reemplazar la imagen de referencia.
+
+## Administrar el Hero y las promociones
+
+En Pages CMS abre «Hero y promociones». Desde «Imágenes del Hero» puedes reemplazar y reordenar las imágenes, editar sus textos y agregar una versión opcional para celular. Si no subes una imagen móvil, la fotografía de escritorio se recorta para ajustarse a la pantalla. En «Textos, contacto y guía de cuidado» puedes actualizar las secciones principales, los datos de contacto y las recomendaciones.
+
+En «Ventana de promoción» puedes preparar un anuncio para una promoción, una colección o un evento, agregar una imagen y botón, y definir fechas y frecuencia. La ventana está desactivada inicialmente; actívala cuando el anuncio esté listo. Solo se muestra una ventana vigente y puede cerrarse fácilmente.
 
 ## Conectar Pages CMS
 
@@ -38,4 +44,4 @@ El catálogo lee `data/products.json` con `fetch`. Abre la web desde el alojamie
 - Verifica los canales comerciales de contacto.
 - La tarjeta social usa la URL pública de GitHub Pages configurada en `index.html`; tras subir los cambios, WhatsApp puede tardar en actualizar una vista previa que ya tenga en caché.
 
-Los canales están al inicio de `script.js`. El logo es `assets/genos-logo-original.png`; los cuatro productos iniciales están en `data/products.json`.
+El logo principal es `assets/genos-logo-original.png`. Las fichas de producto están en `data/products.json`; los textos, imágenes del Hero y promoción están en `data/site.json`.

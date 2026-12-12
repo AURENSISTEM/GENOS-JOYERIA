@@ -1,0 +1,133 @@
+{
+  "heroSlides": [
+    {
+      "image": "/assets/hero/hero-oliva-pulsera.png",
+      "mobileImage": "",
+      "alt": "Pulsera oliva tejida a mano con acentos dorados sobre piedra clara",
+      "caption": "Oliva · oro · tejido"
+    },
+    {
+      "image": "/assets/hero/hero-oliva-arena-pareja.png",
+      "mobileImage": "",
+      "alt": "Dos pulseras tejidas en tonos oliva y arena con detalles dorados",
+      "caption": "Dos tonos · una misma trama"
+    },
+    {
+      "image": "/assets/hero/hero-anillo-oliva.png",
+      "mobileImage": "",
+      "alt": "Anillo tejido oliva con detalle dorado junto a una pulsera",
+      "caption": "Anillo tejido · detalle dorado"
+    },
+    {
+      "image": "/assets/hero/hero-vino-pulsera.png",
+      "mobileImage": "",
+      "alt": "Pulsera color vino con cuentas doradas sobre travertino marfil",
+      "caption": "Vino tinto · oro · marfil"
+    },
+    {
+      "image": "/assets/hero/hero-marfil-marron-pulseras.png",
+      "mobileImage": "",
+      "alt": "Pulseras tejidas en marfil y marrón oscuro con acentos dorados",
+      "caption": "Marfil y marrón · juntas"
+    },
+    {
+      "image": "/assets/hero/hero-anillo-vino-pulsera-marron.png",
+      "mobileImage": "",
+      "alt": "Anillo tejido vino tinto y pulsera marrón con detalles de oro",
+      "caption": "Vino y cacao · piezas para combinar"
+    }
+  ],
+  "content": {
+    "announcementFirst": "Piezas tejidas a mano, una a una",
+    "announcementSecond": "Detalles en oro de 18 quilates",
+    "hero": {
+      "kicker": "Oro 18k · Tejido manual",
+      "title": "Piezas únicas",
+      "accent": "para personas únicas.",
+      "description": "Tejemos anillos y pulseras a mano, con calma y atención al detalle. Encuentra una pieza para acompañarte cada día o regalar a alguien especial.",
+      "primaryLabel": "Ver catálogo",
+      "primaryLink": "#catalogo",
+      "secondaryLabel": "Materiales y oficio",
+      "secondaryLink": "#oficio"
+    },
+    "catalog": {
+      "kicker": "Hecho a mano",
+      "title": "¿Cuál va",
+      "accent": "contigo?",
+      "description": "Estamos preparando nuestra primera colección de pulseras tejidas a mano. Muy pronto podrás descubrir cada diseño y consultar su precio y disponibilidad."
+    },
+    "craft": {
+      "kicker": "Materiales y oficio",
+      "title": "Textura visible.",
+      "accent": "Detalle preciso.",
+      "paragraphOne": "El tejido manual aporta estructura y carácter. Los detalles dorados dan un punto de luz a cada diseño.",
+      "paragraphTwo": "Observa la trama, la proporción y la integración del metal: rasgos que distinguen las piezas GENOS.",
+      "linkLabel": "Explorar categorías",
+      "image": "/assets/genos-still-life-neutral.jpg",
+      "imageAlt": "Vista de detalle de una pulsera tejida con cuentas doradas, presentada sobre piedra",
+      "imageLabel": "Material · tejido · acabado"
+    },
+    "designs": {
+      "kicker": "Qué distingue cada diseño",
+      "title": "Una selección",
+      "accent": "fácil de comparar.",
+      "cards": [
+        { "title": "Tejido protagonista", "text": "La trama ocupa el primer plano y da textura a una composición equilibrada." },
+        { "title": "Acentos centrales", "text": "Las cuentas doradas se agrupan al frente y crean un punto focal reconocible." },
+        { "title": "Material declarado", "text": "La propuesta de colección parte de oro de 18 quilates; cada pieza final se verificará antes de ofrecerla." }
+      ]
+    },
+    "care": {
+      "kicker": "Información práctica",
+      "title": "Conoce los materiales.",
+      "accent": "Cuida cada pieza.",
+      "text": "Revisa recomendaciones básicas de conservación. Los cuidados específicos dependen del tejido y de los materiales finales.",
+      "buttonLabel": "Ver guía de cuidado",
+      "dialogKicker": "Guía breve",
+      "dialogTitle": "Cuida tus piezas",
+      "dialogAccent": "con sencillez.",
+      "dialogNote": "Recomendaciones generales para diseños de referencia. Los cuidados pueden variar según los materiales finales de cada joya.",
+      "tips": [
+        { "title": "Guárdala aparte", "text": "Conserva cada pieza en una bolsa suave o estuche para reducir roces y enredos." },
+        { "title": "Evita el contacto innecesario", "text": "Quítatela antes de aplicar perfumes, cremas o productos de limpieza." },
+        { "title": "Límpiala con delicadeza", "text": "Usa un paño suave y seco. Por el tejido y los materiales de cada pieza, consulta a GENOS antes de usar líquidos o métodos de limpieza." }
+      ]
+    },
+    "contact": {
+      "kicker": "Aquí estamos",
+      "title": "¿Te gustó alguna?",
+      "accent": "Hablemos.",
+      "text": "Cuéntanos cuál viste o qué tienes en mente. Te ayudamos a elegir diseño, color y talla.",
+      "whatsappLine1": "+57 315 504 4506",
+      "whatsappLine2": "+57 317 637 4669",
+      "email": "genosjoyeria@gmail.com",
+      "instagram": "https://www.instagram.com/genosjoyeria/"
+    },
+    "closing": {
+      "kicker": "GENOS · ORO 18K · TEJIDO MANUAL",
+      "title": "Diseño limpio.",
+      "accent": "Hecho para durar.",
+      "buttonLabel": "Explorar referencias",
+      "buttonLink": "#catalogo"
+    },
+    "footer": {
+      "brandCopyFirst": "Joyería artesanal,",
+      "brandCopySecond": "oro de 18 quilates.",
+      "note": "Vitrina de presentación · Escribe por el canal que prefieras."
+    }
+  },
+  "promotion": {
+    "enabled": false,
+    "type": "coleccion",
+    "title": "Piezas con historia. Hechas para ti.",
+    "body": "Tejidas a mano y acabadas con detalles en oro de 18 quilates. Descubre la nueva colección GENOS.",
+    "image": "",
+    "imageAlt": "",
+    "buttonLabel": "Descubrir colección",
+    "buttonLink": "#catalogo",
+    "startDate": "",
+    "endDate": "",
+    "delaySeconds": 5,
+    "frequencyDays": 7
+  }
+}

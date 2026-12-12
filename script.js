@@ -6,7 +6,7 @@ const categoryLabels = {
   parejas: "Parejas"
 };
 
-const contactChannels = {
+let contactChannels = {
   whatsapp: ["+57 315 504 4506", "+57 317 637 4669"],
   email: "genosjoyeria@gmail.com",
   instagram: "https://www.instagram.com/genosjoyeria/"
@@ -128,11 +128,16 @@ function normalizeProducts(records) {
       description: String(item.description || "").slice(0, 600),
       materials: String(item.materials || "").slice(0, 180),
       measurements: String(item.measurements || "").slice(0, 100),
+      price: Number.isFinite(Number(item.price)) && item.price !== "" && item.price !== null && Number(item.price) > 0 ? Number(item.price) : null,
       image: String(item.image || ""),
       imageAlt: String(item.imageAlt || "").slice(0, 180),
       isConcept: item.isConcept === true
     };
   });
+}
+function formatPrice(price) {
+  if (!Number.isFinite(price) || price < 0) return "";
+  return new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(price);
 }
 async function loadProducts() {
   try {
@@ -149,6 +154,13 @@ async function loadProducts() {
     grid.hidden = false;
     emptyState.hidden = true;
   }
+}
+async function loadSiteContent() {
+  try {
+    const response = await fetch("data/site.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("El contenido del sitio no está disponible.");
+    return await response.json();
+  } catch { return null; }
 }
 
 function visiblePieces() {
@@ -172,15 +184,23 @@ function updateCounts() {
   const note = document.querySelector("#catalog-footnote-text");
   if (state) state.textContent = pieces.length === 0 ? "Colección en preparación" : concepts === pieces.length ? "Diseños conceptuales · disponibilidad por confirmar" : concepts ? "Piezas y diseños de referencia" : "Piezas de catálogo · consulta disponibilidad";
   if (note) note.textContent = concepts === pieces.length && pieces.length > 0
-    ? "Estas ilustraciones muestran conceptos iniciales, no inventario disponible. Los materiales, medidas, precios y existencia de cada pieza se confirmarán antes de publicar el catálogo definitivo."
-    : "Las fichas presentan información de referencia y no incluyen compra en línea. Consulta por nuestros canales para confirmar materiales, medidas, disponibilidad y detalles de cada pieza.";
+    ? "Estas piezas son referencias iniciales y no representan inventario disponible. Los materiales, medidas, precios y existencia se confirmarán antes del lanzamiento del catálogo."
+    : "Las fichas presentan información de referencia y no incluyen compra en línea. Consulta por nuestros canales para confirmar materiales, medidas y disponibilidad.";
 }
 function render() {
   updateCounts();
   const shown = visiblePieces();
+  if (pieces.length === 0) {
+    grid.replaceChildren();
+    grid.hidden = true;
+    resultsLabel.textContent = "Primera colección en preparación";
+    emptyState.innerHTML = `<span class="empty-flower">◇</span><h3>La colección GENOS llega en febrero</h3><p>Estamos preparando las primeras piezas. Muy pronto podrás descubrirlas aquí.</p>`;
+    emptyState.hidden = false;
+    return;
+  }
   grid.innerHTML = shown.map((piece, index) => `<article class="product-card" style="animation-delay:${index * 55}ms">
       <div class="product-media"><button class="product-image-button" data-open-piece="${escapeHTML(piece.id)}" aria-label="Ver detalles de ${escapeHTML(piece.name)}">${productVisual(piece)}<span class="product-category">${escapeHTML(piece.categoryLabel)}</span></button><button class="favorite-button ${favorites.has(piece.id) ? "is-saved" : ""}" data-favorite="${escapeHTML(piece.id)}" aria-label="${favorites.has(piece.id) ? "Quitar de" : "Agregar a"} guardadas" aria-pressed="${favorites.has(piece.id)}">${favorites.has(piece.id) ? "★" : "☆"}</button></div>
-      <div class="product-info"><div class="product-info-top"><h3>${escapeHTML(piece.name)}</h3><span class="product-code">${escapeHTML(piece.code)}</span></div><p>${escapeHTML(piece.description)}</p><button class="product-open" data-open-piece="${escapeHTML(piece.id)}">Ver detalles <span aria-hidden="true">↗</span></button></div>
+      <div class="product-info"><div class="product-info-top"><h3>${escapeHTML(piece.name)}</h3><span class="product-code">${escapeHTML(piece.code)}</span></div>${formatPrice(piece.price) ? `<p class="product-price">${escapeHTML(formatPrice(piece.price))}</p>` : ""}<p>${escapeHTML(piece.description)}</p><button class="product-open" data-open-piece="${escapeHTML(piece.id)}">Ver detalles <span aria-hidden="true">↗</span></button></div>
     </article>`).join("");
   resultsLabel.textContent = `${shown.length} ${shown.length === 1 ? "pieza" : "piezas"} en el catálogo`;
   emptyState.hidden = shown.length !== 0;
@@ -293,13 +313,159 @@ function renderQuickContacts() {
   if (instagramHref) quickInstagramLink.href = instagramHref;
   else { quickInstagramLink.href = "#contacto"; quickInstagramLink.setAttribute("aria-disabled", "true"); }
 }
-function initHeroCarousel() {
+function safeCmsImage(value, folder) {
+  const source = String(value || "").trim();
+  if (!source) return "";
+  if (/^https:\/\//i.test(source)) {
+    try { const url = new URL(source); return url.protocol === "https:" ? url.href : ""; } catch { return ""; }
+  }
+  const relative = source.replace(/^\/+/, "");
+  return relative.startsWith(`${folder}/`) && !relative.split("/").includes("..") ? relative : "";
+}
+function safeSiteLink(value, fallback) {
+  const link = String(value || "").trim();
+  return link.startsWith("#") || (link.startsWith("/") && !link.startsWith("//")) || /^https:\/\//i.test(link) ? link : fallback;
+}
+function safeSiteImage(value) {
+  const source = String(value || "").trim();
+  if (/^https:\/\//i.test(source)) {
+    try { const url = new URL(source); return url.protocol === "https:" ? url.href : ""; } catch { return ""; }
+  }
+  const relative = source.replace(/^\/+/, "");
+  return relative.startsWith("assets/") && !relative.split("/").includes("..") ? relative : "";
+}
+function setCopy(selector, value) {
+  const element = document.querySelector(selector);
+  if (element && typeof value === "string") element.textContent = value;
+}
+function setHeading(selector, title, accent) {
+  const element = document.querySelector(selector);
+  if (element && typeof title === "string" && typeof accent === "string") element.innerHTML = `${escapeHTML(title)}<br /><em>${escapeHTML(accent)}</em>`;
+}
+function setEyebrow(selector, value) {
+  const element = document.querySelector(selector);
+  if (element && typeof value === "string") element.innerHTML = `<span class="eyebrow-line"></span>${escapeHTML(value)}`;
+}
+function applySiteContent(site) {
+  const content = site?.content;
+  if (!content) return;
+  setCopy("#announcement-first", content.announcementFirst);
+  setCopy("#announcement-second", content.announcementSecond);
+
+  const hero = content.hero || {};
+  setEyebrow("#hero-kicker", hero.kicker);
+  setHeading("#hero-title", hero.title, hero.accent);
+  setCopy(".hero-description", hero.description);
+  const heroPrimary = document.querySelector(".hero-actions .button");
+  const heroSecondary = document.querySelector(".hero-actions .text-link");
+  if (heroPrimary) { heroPrimary.textContent = hero.primaryLabel || "Ver catálogo"; heroPrimary.href = safeSiteLink(hero.primaryLink, "#catalogo"); }
+  if (heroSecondary) { heroSecondary.textContent = hero.secondaryLabel || "Materiales y oficio"; heroSecondary.href = safeSiteLink(hero.secondaryLink, "#oficio"); }
+
+  const catalog = content.catalog || {};
+  const catalogKicker = document.querySelector("#catalog-eyebrow");
+  if (catalogKicker && typeof catalog.kicker === "string") catalogKicker.innerHTML = `<span class="eyebrow-line"></span>${escapeHTML(catalog.kicker)} · <span id="collection-total">${String(pieces.length).padStart(2, "0")}</span> diseños`;
+  setHeading("#catalog-title", catalog.title, catalog.accent);
+  setCopy(".section-intro", catalog.description);
+
+  const craft = content.craft || {};
+  setEyebrow("#craft-kicker", craft.kicker);
+  setHeading("#craft-title", craft.title, craft.accent);
+  setCopy("#craft-paragraph-one", craft.paragraphOne);
+  setCopy("#craft-paragraph-two", craft.paragraphTwo);
+  setCopy("#craft-link", craft.linkLabel);
+  const craftImage = document.querySelector(".craft-image img");
+  const imagePath = safeSiteImage(craft.image);
+  if (craftImage && imagePath) { craftImage.src = imagePath; craftImage.alt = String(craft.imageAlt || "Joyería artesanal GENOS").slice(0, 180); }
+  setCopy(".craft-image-label", craft.imageLabel);
+
+  const designs = content.designs || {};
+  setEyebrow("#designs-kicker", designs.kicker);
+  setHeading("#designs-title", designs.title, designs.accent);
+  if (Array.isArray(designs.cards)) designs.cards.slice(0, 3).forEach((card, index) => {
+    setCopy(`#design-title-${index + 1}`, String(card.title || ""));
+    setCopy(`#design-text-${index + 1}`, String(card.text || ""));
+  });
+
+  const care = content.care || {};
+  setCopy("#care-kicker", care.kicker);
+  setHeading("#care-heading", care.title, care.accent);
+  setCopy("#care-copy", care.text);
+  setCopy("#care-open", care.buttonLabel);
+  setCopy("#care-dialog-kicker", care.dialogKicker);
+  setHeading("#care-title", care.dialogTitle, care.dialogAccent);
+  setCopy("#care-dialog-note", care.dialogNote);
+  const careTips = document.querySelector("#care-tips");
+  if (careTips && Array.isArray(care.tips)) careTips.innerHTML = care.tips.slice(0, 6).map((tip, index) => `<div class="care-tip"><span>${String(index + 1).padStart(2, "0")}</span><div><h3>${escapeHTML(tip.title || "")}</h3><p>${escapeHTML(tip.text || "")}</p></div></div>`).join("");
+
+  const contact = content.contact || {};
+  setEyebrow("#contact-kicker", contact.kicker);
+  setHeading("#contact-title", contact.title, contact.accent);
+  setCopy("#contact-copy", contact.text);
+  contactChannels = {
+    whatsapp: [contact.whatsappLine1, contact.whatsappLine2].map(value => String(value || "").trim()).filter(Boolean),
+    email: String(contact.email || "").trim(),
+    instagram: String(contact.instagram || "").trim()
+  };
+  renderContactLinks();
+  renderQuickContacts();
+
+  const closing = content.closing || {};
+  setCopy("#closing-kicker", closing.kicker);
+  setHeading("#closing-title", closing.title, closing.accent);
+  const closingLink = document.querySelector("#closing-link");
+  if (closingLink) { closingLink.textContent = closing.buttonLabel || "Explorar referencias"; closingLink.href = safeSiteLink(closing.buttonLink, "#catalogo"); }
+  const footer = content.footer || {};
+  const footerCopy = document.querySelector("#footer-brand-copy");
+  if (footerCopy && typeof footer.brandCopyFirst === "string" && typeof footer.brandCopySecond === "string") footerCopy.innerHTML = `${escapeHTML(footer.brandCopyFirst)}<br />${escapeHTML(footer.brandCopySecond)}`;
+  setCopy("#footer-note", footer.note);
+}
+function initHeroCarousel(configuredSlides) {
   const carousel = document.querySelector("#hero-carousel");
+  if (carousel && Array.isArray(configuredSlides) && configuredSlides.length) {
+    const previous = carousel.querySelector(".carousel-previous");
+    const next = carousel.querySelector(".carousel-next");
+    const rendered = configuredSlides.slice(0, 12).map((item, index) => {
+      const image = safeCmsImage(item?.image, "assets/hero");
+      if (!image) return null;
+      const mobileImage = safeCmsImage(item?.mobileImage, "assets/hero");
+      const picture = document.createElement("picture");
+      picture.className = "hero-slide";
+      picture.dataset.caption = String(item.caption || "GENOS · tejido manual").slice(0, 100);
+      if (mobileImage) {
+        const source = document.createElement("source");
+        source.media = "(max-width: 700px)";
+        source.srcset = mobileImage;
+        picture.append(source);
+      }
+      const img = document.createElement("img");
+      img.src = image;
+      img.alt = String(item.alt || "Joyería artesanal GENOS").slice(0, 180);
+      img.loading = index === 0 ? "eager" : "lazy";
+      img.decoding = "async";
+      if (index === 0) img.fetchPriority = "high";
+      picture.append(img);
+      return picture;
+    }).filter(Boolean);
+    if (rendered.length) {
+      rendered[0].classList.add("is-active");
+      if (previous && next) carousel.replaceChildren(...rendered, previous, next);
+    }
+  }
   const slides = [...(carousel?.querySelectorAll(".hero-slide") || [])];
   const dots = document.querySelector("#hero-carousel-dots");
   const caption = document.querySelector("#hero-image-caption");
   const pauseButton = document.querySelector("#hero-carousel-pause");
-  if (slides.length < 2 || !dots || !pauseButton) return;
+  const arrows = carousel?.querySelectorAll(".carousel-arrow") || [];
+  if (slides.length < 2) {
+    dots?.replaceChildren();
+    document.querySelector(".carousel-controls")?.setAttribute("hidden", "");
+    arrows.forEach(arrow => arrow.setAttribute("hidden", ""));
+    if (caption && slides[0]) caption.textContent = slides[0].dataset.caption || "GENOS · hecho a mano";
+    return;
+  }
+  document.querySelector(".carousel-controls")?.removeAttribute("hidden");
+  arrows.forEach(arrow => arrow.removeAttribute("hidden"));
+  if (!dots || !pauseButton) return;
   let active = slides.findIndex(slide => slide.classList.contains("is-active"));
   let timer = 0;
   let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -323,6 +489,46 @@ function initHeroCarousel() {
   document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
   start();
 }
+function initPromotion(promotion) {
+  if (!promotion || promotion.enabled !== true) return;
+  const now = new Date();
+  const dateStart = promotion.startDate ? new Date(`${promotion.startDate}T00:00:00`) : null;
+  const dateEnd = promotion.endDate ? new Date(`${promotion.endDate}T23:59:59`) : null;
+  if (dateStart && Number.isFinite(dateStart.getTime()) && now < dateStart) return;
+  if (dateEnd && Number.isFinite(dateEnd.getTime()) && now > dateEnd) return;
+  const title = String(promotion.title || "").trim();
+  const body = String(promotion.body || "").trim();
+  if (!title || !body) return;
+  const image = safeCmsImage(promotion.image, "assets/promotions");
+  const imageAlt = String(promotion.imageAlt || "Novedad de GENOS").slice(0, 180);
+  const typeLabels = { promocion: "Novedad GENOS", coleccion: "Nueva colección · GENOS", evento: "Evento · GENOS" };
+  const linkValue = String(promotion.buttonLink || "").trim();
+  const buttonLink = linkValue.startsWith("#") || (linkValue.startsWith("/") && !linkValue.startsWith("//"))
+    ? linkValue
+    : /^https:\/\//i.test(linkValue) ? linkValue : "";
+  const storageKey = `genos-promotion-${String(promotion.title).slice(0, 48)}`;
+  const frequencyDays = Math.max(1, Math.min(60, Number(promotion.frequencyDays) || 7));
+  try {
+    const lastShown = Number(localStorage.getItem(storageKey) || 0);
+    if (lastShown && Date.now() - lastShown < frequencyDays * 86400000) return;
+  } catch { /* storage may be unavailable */ }
+
+  const dialog = document.querySelector("#promotion-dialog");
+  const content = document.querySelector("#promotion-content");
+  const imageMarkup = image ? `<div class="promotion-photo"><img src="${escapeHTML(image)}" alt="${escapeHTML(imageAlt)}" /></div>` : "";
+  const buttonMarkup = buttonLink ? `<a class="promotion-action" href="${escapeHTML(buttonLink)}"${/^https:\/\//i.test(buttonLink) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHTML(promotion.buttonLabel || "Descubrir")}</a>` : "";
+  content.innerHTML = `<div class="promotion-layout${image ? " has-image" : " text-only"}">${imageMarkup}<div class="promotion-copy"><p class="promotion-kicker">${escapeHTML(typeLabels[promotion.type] || "Novedad GENOS")}</p><h2 id="promotion-title">${escapeHTML(title)}</h2><p>${escapeHTML(body)}</p>${buttonMarkup}</div></div>`;
+  const dismiss = () => { try { localStorage.setItem(storageKey, String(Date.now())); } catch { /* storage may be unavailable */ } };
+  dialog.querySelector(".promotion-close").addEventListener("click", () => { dismiss(); dialog.close(); });
+  content.addEventListener("click", event => { if (event.target.closest(".promotion-action")) dismiss(); });
+  dialog.addEventListener("click", event => { if (event.target === dialog) { dismiss(); dialog.close(); } });
+  dialog.addEventListener("cancel", dismiss);
+  dialog.addEventListener("close", () => { if (!productDialog.open && !careDialog.open) document.body.classList.remove("dialog-open"); });
+  const delaySeconds = Math.max(1, Math.min(30, Number(promotion.delaySeconds) || 5));
+  window.setTimeout(() => {
+    if (!dialog.open) { dialog.showModal(); document.body.classList.add("dialog-open"); }
+  }, delaySeconds * 1000);
+}
 function syncQuickContactMode() {
   const mobile = window.matchMedia("(max-width: 700px)").matches;
   quickContact.classList.toggle("is-compact", mobile && !quickContact.classList.contains("is-expanded"));
@@ -341,7 +547,8 @@ function openPiece(id) {
     ? "Concepto visual inicial; no representa inventario disponible. Materiales, medidas y disponibilidad se confirmarán antes de ofrecer esta pieza."
     : "Ficha de catálogo sin compra en línea. Consulta por nuestros canales para confirmar materiales, medidas y disponibilidad.";
   const details = [piece.materials, piece.measurements, piece.differentiator].filter(Boolean);
-  dialogContent.innerHTML = `<div class="dialog-art">${productVisual(piece, true)}</div><div class="dialog-copy"><p class="eyebrow"><span class="eyebrow-line"></span>${escapeHTML(piece.categoryLabel)}</p><h2 id="dialog-title">${escapeHTML(piece.name)}</h2><p class="product-code">REFERENCIA ${escapeHTML(piece.code)}</p><p>${escapeHTML(piece.description)}</p><ul class="detail-list">${details.map(detail => `<li>${escapeHTML(detail)}</li>`).join("")}</ul><div class="dialog-reference">${referenceNote}</div><button class="product-open copy-reference" data-copy="${escapeHTML(piece.id)}">Copiar referencia <span aria-hidden="true">↗</span></button></div>`;
+  const price = formatPrice(piece.price);
+  dialogContent.innerHTML = `<div class="dialog-art">${productVisual(piece, true)}</div><div class="dialog-copy"><p class="eyebrow"><span class="eyebrow-line"></span>${escapeHTML(piece.categoryLabel)}</p><h2 id="dialog-title">${escapeHTML(piece.name)}</h2><p class="product-code">REFERENCIA ${escapeHTML(piece.code)}</p>${price ? `<strong class="dialog-price">${escapeHTML(price)}</strong>` : ""}<p>${escapeHTML(piece.description)}</p><ul class="detail-list">${details.map(detail => `<li>${escapeHTML(detail)}</li>`).join("")}</ul><div class="dialog-reference">${referenceNote}</div><button class="product-open copy-reference" data-copy="${escapeHTML(piece.id)}">Copiar referencia <span aria-hidden="true">↗</span></button></div>`;
   productDialog.showModal();
   document.body.classList.add("dialog-open");
 }
@@ -355,7 +562,7 @@ async function copyReference(id) {
   const message = `Consulta sobre la referencia GENOS ${piece.name} (${piece.code}).`;
   try {
     await navigator.clipboard.writeText(message);
-    showToast("Referencia copiada. Podrás compartirla con GENOS cuando esté disponible su canal de atención.");
+    showToast("Referencia copiada. Compártela con GENOS por tu canal preferido.");
   } catch {
     const field = document.createElement("textarea");
     field.value = message; field.setAttribute("readonly", ""); field.style.position = "fixed"; field.style.opacity = "0";
@@ -396,7 +603,7 @@ document.querySelector("#reset-filters").addEventListener("click", () => {
   document.querySelectorAll(".filter-chip").forEach(chip => { const selected = chip.dataset.filter === "all"; chip.classList.toggle("is-active", selected); chip.setAttribute("aria-pressed", String(selected)); });
   render();
 });
-document.querySelector(".dialog-close").addEventListener("click", () => closeDialog(productDialog));
+document.querySelector("#product-dialog .dialog-close").addEventListener("click", () => closeDialog(productDialog));
 document.querySelector(".care-dialog .dialog-close").addEventListener("click", () => closeDialog(careDialog));
 document.querySelector("#care-open").addEventListener("click", () => { careDialog.showModal(); document.body.classList.add("dialog-open"); });
 quickWhatsAppToggle.addEventListener("click", () => setQuickWhatsAppOpen(quickWhatsAppOptions.hidden));
@@ -430,7 +637,11 @@ mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () 
 document.querySelector("#year").textContent = new Date().getFullYear();
 window.addEventListener("resize", syncQuickContactMode);
 syncQuickContactMode();
-initHeroCarousel();
+loadSiteContent().then(site => {
+  applySiteContent(site);
+  initHeroCarousel(site?.heroSlides);
+  initPromotion(site?.promotion);
+});
 renderContactLinks();
 renderQuickContacts();
 loadProducts();
