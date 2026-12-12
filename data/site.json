@@ -136,7 +136,7 @@
   },
   "promotion": {
     "enabled": true,
-    "type": "promocion",
+    "type": "coleccion",
     "title": "La niña más hermosa ",
     "body": "Acá podemos poner promociones y descuentos ",
     "image": "/assets/promotions/IMG_4879.jpeg",
