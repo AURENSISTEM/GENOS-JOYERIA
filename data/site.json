@@ -135,17 +135,17 @@
     }
   },
   "promotion": {
-    "enabled": false,
-    "type": "coleccion",
-    "title": "Piezas con historia. Hechas para ti.",
-    "body": "Tejidas a mano y acabadas con detalles en oro de 18 quilates. Descubre la nueva colección GENOS.",
-    "image": "",
-    "imageAlt": "",
-    "buttonLabel": "Descubrir colección",
+    "enabled": true,
+    "type": "promocion",
+    "title": "La niña más hermosa ",
+    "body": "Acá podemos poner promociones y descuentos ",
+    "image": "/assets/promotions/IMG_4879.jpeg",
+    "imageAlt": "La niña más hermosa del mundo ",
+    "buttonLabel": "Te amo ",
     "buttonLink": "#catalogo",
-    "startDate": "",
-    "endDate": "",
+    "startDate": "2026-12-01",
+    "endDate": "2027-01-19",
     "delaySeconds": 5,
-    "frequencyDays": 7
+    "frequencyDays": 1
   }
 }
