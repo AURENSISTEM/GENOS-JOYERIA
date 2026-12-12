@@ -29,7 +29,7 @@
     <style>.product-open > span[aria-hidden="true"], .copy-reference > span[aria-hidden="true"] { display: none !important; }</style>
   </head>
   <body>
-    <div class="announcement"><span>Piezas tejidas a mano, una a una</span><span class="announcement-dot">◆</span><span>Detalles en oro de 18 quilates</span></div>
+    <div class="announcement"><span id="announcement-first">Piezas tejidas a mano, una a una</span><span class="announcement-dot">◆</span><span id="announcement-second">Detalles en oro de 18 quilates</span></div>
     <header class="site-header" id="top">
       <a class="brand" href="#top" aria-label="GENOS, inicio"><img class="brand-logo" src="assets/genos-logo-transparent.png" alt="GENOS" /></a>
       <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
@@ -42,9 +42,9 @@
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> Oro 18k · Tejido manual</p>
-          <h1 id="hero-title">Piezas unicas<br /><em>Para personas unicas.</em></h1>
-          <p class="hero-description">Tejemos anillos y pulseras con calma,cada pieza tiene su esencia. Encuentra una para llevar todos los días, regalar o compartir con alguien especial.</p>
+          <p class="eyebrow" id="hero-kicker"><span class="eyebrow-line"></span> Oro 18k · Tejido manual</p>
+          <h1 id="hero-title">Piezas únicas<br /><em>para personas únicas.</em></h1>
+          <p class="hero-description">Tejemos anillos y pulseras a mano, con calma y atención al detalle. Encuentra una pieza para acompañarte cada día o regalar a alguien especial.</p>
           <div class="hero-actions"><a class="button button-dark" href="#catalogo">Ver catálogo </a><a class="text-link" href="#oficio">Materiales y oficio</a></div>
           <div class="hero-note"><span class="note-seal">18K</span><span>Tejido manual.<br /><strong>Oro de 18 quilates.</strong></span></div>
         </div>
@@ -72,7 +72,7 @@
 
       <section class="catalog section-wrap" id="catalogo" aria-labelledby="catalog-title">
         <div class="section-heading">
-          <div><p class="eyebrow"><span class="eyebrow-line"></span> Hecho a mano · <span id="collection-total">04</span> diseños</p><h2 id="catalog-title">¿Cuál va<br /><em>contigo?</em></h2></div>
+          <div><p class="eyebrow" id="catalog-eyebrow"><span class="eyebrow-line"></span> Hecho a mano · <span id="collection-total">04</span> diseños</p><h2 id="catalog-title">¿Cuál va<br /><em>contigo?</em></h2></div>
           <p class="section-intro">Mira los detalles, encuentra tu color y guarda tus favoritos. Si alguno te llama, escríbenos: te contamos cómo está hecho y qué tallas tenemos.</p>
         </div>
         <div class="catalog-tools">
@@ -94,30 +94,31 @@
 
       <section class="craft-section" id="oficio" aria-labelledby="craft-title">
         <div class="craft-image"><img src="assets/genos-still-life-neutral.jpg" alt="Vista de detalle de una pulsera tejida con cuentas doradas, presentada sobre piedra" loading="lazy" /><span class="craft-image-label">MATERIAL · TEJIDO · ACABADO</span></div>
-        <div class="craft-copy"><p class="eyebrow"><span class="eyebrow-line"></span> Materiales y oficio</p><h2 id="craft-title">Textura visible.<br /><em>Detalle preciso.</em></h2><p>El tejido manual aporta estructura y carácter. Los detalles dorados dan un punto de luz a cada diseño.</p><p>Observa la trama, la proporción y la integración del metal: rasgos que distinguen las piezas GENOS.</p><a class="text-link underlined" href="#catalogo">Explorar categorías </a></div>
+        <div class="craft-copy"><p class="eyebrow" id="craft-kicker"><span class="eyebrow-line"></span> Materiales y oficio</p><h2 id="craft-title">Textura visible.<br /><em>Detalle preciso.</em></h2><p id="craft-paragraph-one">El tejido manual aporta estructura y carácter. Los detalles dorados dan un punto de luz a cada diseño.</p><p id="craft-paragraph-two">Observa la trama, la proporción y la integración del metal: rasgos que distinguen las piezas GENOS.</p><a class="text-link underlined" href="#catalogo" id="craft-link">Explorar categorías </a></div>
       </section>
 
-      <section class="values-section section-wrap" id="cuidados">
-        <div class="values-heading"><p class="eyebrow"><span class="eyebrow-line"></span> Qué distingue cada diseño</p><h2>Una selección<br /><em>fácil de comparar.</em></h2></div>
-        <div class="value-cards"><article><span class="value-number">01</span><span class="value-icon">↗</span><h3>Tejido protagonista</h3><p>La trama ocupa el primer plano y da textura a una composición equilibrada.</p></article><article><span class="value-number">02</span><span class="value-icon">●</span><h3>Acentos centrales</h3><p>Las cuentas doradas se agrupan al frente y crean un punto focal reconocible.</p></article><article><span class="value-number">03</span><span class="value-icon">18K</span><h3>Material declarado</h3><p>La propuesta de colección parte de oro de 18 quilates; cada pieza final se verificará antes de ofrecerla.</p></article></div>
+      <section class="values-section section-wrap">
+        <div class="values-heading"><p class="eyebrow" id="designs-kicker"><span class="eyebrow-line"></span> Qué distingue cada diseño</p><h2 id="designs-title">Una selección<br /><em>fácil de comparar.</em></h2></div>
+        <div class="value-cards"><article><span class="value-number">01</span><span class="value-icon">↗</span><h3 id="design-title-1">Tejido protagonista</h3><p id="design-text-1">La trama ocupa el primer plano y da textura a una composición equilibrada.</p></article><article><span class="value-number">02</span><span class="value-icon">●</span><h3 id="design-title-2">Acentos centrales</h3><p id="design-text-2">Las cuentas doradas se agrupan al frente y crean un punto focal reconocible.</p></article><article><span class="value-number">03</span><span class="value-icon">18K</span><h3 id="design-title-3">Material declarado</h3><p id="design-text-3">La propuesta de colección parte de oro de 18 quilates; cada pieza final se verificará antes de ofrecerla.</p></article></div>
       </section>
 
-      <section class="care-banner"><div class="care-emblem" aria-hidden="true">18K</div><div><p class="eyebrow">Información práctica</p><h2>Conoce los materiales.<br /><em>Cuida cada pieza.</em></h2><p class="care-copy">Revisa recomendaciones básicas de conservación. Los cuidados específicos dependen del tejido y de los materiales finales.</p></div><button class="button button-outline" id="care-open">Ver guía de cuidado </button></section>
+      <section class="care-banner" id="cuidados"><div class="care-emblem" aria-hidden="true">18K</div><div><p class="eyebrow" id="care-kicker">Información práctica</p><h2 id="care-heading">Conoce los materiales.<br /><em>Cuida cada pieza.</em></h2><p class="care-copy" id="care-copy">Revisa recomendaciones básicas de conservación. Los cuidados específicos dependen del tejido y de los materiales finales.</p></div><button class="button button-outline" id="care-open">Ver guía de cuidado </button></section>
 
       <section class="contact-section" id="contacto" aria-labelledby="contact-title">
         <div class="contact-inner section-wrap">
-          <div class="contact-heading"><p class="eyebrow"><span class="eyebrow-line"></span> Aquí estamos</p><h2 id="contact-title">¿Te gustó alguna?<br /><em>Hablemos.</em></h2><p>Cuéntanos cuál viste o qué tienes en mente. Te ayudamos a elegir diseño, color y talla.</p></div>
+          <div class="contact-heading"><p class="eyebrow" id="contact-kicker"><span class="eyebrow-line"></span> Aquí estamos</p><h2 id="contact-title">¿Te gustó alguna?<br /><em>Hablemos.</em></h2><p id="contact-copy">Cuéntanos cuál viste o qué tienes en mente. Te ayudamos a elegir diseño, color y talla.</p></div>
           <div class="contact-links" id="contact-links" aria-label="Canales de contacto"></div>
         </div>
       </section>
 
-      <section class="closing section-wrap"><p class="closing-kicker">GENOS · ORO 18K · TEJIDO MANUAL</p><h2>Diseño limpio.<br /><em>Hecho para durar.</em></h2><a class="button button-dark" href="#catalogo">Explorar referencias </a><div class="closing-flower" aria-hidden="true">◆</div></section>
+      <section class="closing section-wrap"><p class="closing-kicker" id="closing-kicker">GENOS · ORO 18K · TEJIDO MANUAL</p><h2 id="closing-title">Diseño limpio.<br /><em>Hecho para durar.</em></h2><a class="button button-dark" href="#catalogo" id="closing-link">Explorar referencias </a><div class="closing-flower" aria-hidden="true">◆</div></section>
     </main>
 
-    <footer class="site-footer"><div class="footer-main"><a class="brand brand-footer" href="#top" aria-label="GENOS, inicio"><img class="brand-logo" src="assets/genos-logo-transparent.png" alt="GENOS" /></a><p>Joyería artesanal,<br />oro de 18 quilates.</p><nav aria-label="Enlaces del pie de página"><a href="#catalogo">Catálogo</a><a href="#oficio">Materiales y oficio</a><a href="#cuidados">Guía de cuidado</a><a href="#contacto">Contacto</a></nav><a class="footer-top" href="#top">Volver arriba</a></div><div class="footer-bottom"><span>© <span id="year"></span> GENOS Joyería.</span><span>Diseño claro. Oficio manual.</span></div><p class="prototype-note">Vitrina de presentación · Escribe por el canal que prefieras.</p></footer>
+    <footer class="site-footer"><div class="footer-main"><a class="brand brand-footer" href="#top" aria-label="GENOS, inicio"><img class="brand-logo" src="assets/genos-logo-transparent.png" alt="GENOS" /></a><p id="footer-brand-copy">Joyería artesanal,<br />oro de 18 quilates.</p><nav aria-label="Enlaces del pie de página"><a href="#catalogo">Catálogo</a><a href="#oficio">Materiales y oficio</a><a href="#cuidados">Guía de cuidado</a><a href="#contacto">Contacto</a></nav><a class="footer-top" href="#top">Volver arriba</a></div><div class="footer-bottom"><span>© <span id="year"></span> GENOS Joyería.</span><span>Diseño claro. Oficio manual.</span></div><p class="prototype-note" id="footer-note">Vitrina de presentación · Escribe por el canal que prefieras.</p></footer>
 
+    <dialog class="promotion-dialog" id="promotion-dialog" aria-labelledby="promotion-title"><button class="dialog-close promotion-close" type="button" aria-label="Cerrar anuncio">×</button><div id="promotion-content"></div></dialog>
     <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Cerrar ficha">×</button><div class="dialog-content" id="dialog-content"></div></dialog>
-    <dialog class="care-dialog" id="care-dialog" aria-labelledby="care-title"><button class="dialog-close" aria-label="Cerrar consejos">×</button><div class="care-dialog-inner"><p class="eyebrow">Guía breve</p><h2 id="care-title">Cuida tus piezas<br /><em>con sencillez.</em></h2><div class="care-tip"><span>01</span><div><h3>Guárdala aparte</h3><p>Conserva cada pieza en una bolsa suave o estuche para reducir roces y enredos.</p></div></div><div class="care-tip"><span>02</span><div><h3>Evita el contacto innecesario</h3><p>Quítatela antes de aplicar perfumes, cremas o productos de limpieza.</p></div></div><div class="care-tip"><span>03</span><div><h3>Límpiala con delicadeza</h3><p>Usa un paño suave y seco. Por el tejido y los materiales de cada pieza, consulta a GENOS antes de usar líquidos o métodos de limpieza.</p></div></div><p class="care-dialog-note">Recomendaciones generales para diseños de referencia. Los cuidados pueden variar según los materiales finales de cada joya.</p></div></dialog>
+    <dialog class="care-dialog" id="care-dialog" aria-labelledby="care-title"><button class="dialog-close" aria-label="Cerrar consejos">×</button><div class="care-dialog-inner"><p class="eyebrow" id="care-dialog-kicker">Guía breve</p><h2 id="care-title">Cuida tus piezas<br /><em>con sencillez.</em></h2><div id="care-tips"><div class="care-tip"><span>01</span><div><h3>Guárdala aparte</h3><p>Conserva cada pieza en una bolsa suave o estuche para reducir roces y enredos.</p></div></div><div class="care-tip"><span>02</span><div><h3>Evita el contacto innecesario</h3><p>Quítatela antes de aplicar perfumes, cremas o productos de limpieza.</p></div></div><div class="care-tip"><span>03</span><div><h3>Límpiala con delicadeza</h3><p>Usa un paño suave y seco. Por el tejido y los materiales de cada pieza, consulta a GENOS antes de usar líquidos o métodos de limpieza.</p></div></div></div><p class="care-dialog-note" id="care-dialog-note">Recomendaciones generales para diseños de referencia. Los cuidados pueden variar según los materiales finales de cada joya.</p></div></dialog>
     <nav class="quick-contact is-compact" id="quick-contact" aria-label="Contacto rápido">
       <button class="quick-contact-mobile-toggle" id="quick-contact-mobile-toggle" type="button" aria-expanded="false" aria-controls="quick-contact-items"><span aria-hidden="true">✳</span> Escríbenos </button>
       <div class="quick-contact-items" id="quick-contact-items">
