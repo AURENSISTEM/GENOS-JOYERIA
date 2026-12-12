@@ -1,8 +1,8 @@
 {
   "heroSlides": [
     {
-      "image": "/assets/hero/hero-oliva-pulsera.png",
-      "mobileImage": "",
+      "image": "/assets/hero/IMG_4686.jpeg",
+      "mobileImage": "/assets/hero/IMG_4686.jpeg",
       "alt": "Pulsera oliva tejida a mano con acentos dorados sobre piedra clara",
       "caption": "Oliva · oro · tejido"
     },
@@ -42,7 +42,7 @@
     "announcementSecond": "Detalles en oro de 18 quilates",
     "hero": {
       "kicker": "Oro 18k · Tejido manual",
-      "title": "Piezas únicas",
+      "title": "Una niña muy linda ",
       "accent": "para personas únicas.",
       "description": "Tejemos anillos y pulseras a mano, con calma y atención al detalle. Encuentra una pieza para acompañarte cada día o regalar a alguien especial.",
       "primaryLabel": "Ver catálogo",
@@ -72,9 +72,18 @@
       "title": "Una selección",
       "accent": "fácil de comparar.",
       "cards": [
-        { "title": "Tejido protagonista", "text": "La trama ocupa el primer plano y da textura a una composición equilibrada." },
-        { "title": "Acentos centrales", "text": "Las cuentas doradas se agrupan al frente y crean un punto focal reconocible." },
-        { "title": "Material declarado", "text": "La propuesta de colección parte de oro de 18 quilates; cada pieza final se verificará antes de ofrecerla." }
+        {
+          "title": "Tejido protagonista",
+          "text": "La trama ocupa el primer plano y da textura a una composición equilibrada."
+        },
+        {
+          "title": "Acentos centrales",
+          "text": "Las cuentas doradas se agrupan al frente y crean un punto focal reconocible."
+        },
+        {
+          "title": "Material declarado",
+          "text": "La propuesta de colección parte de oro de 18 quilates; cada pieza final se verificará antes de ofrecerla."
+        }
       ]
     },
     "care": {
@@ -88,9 +97,18 @@
       "dialogAccent": "con sencillez.",
       "dialogNote": "Recomendaciones generales para diseños de referencia. Los cuidados pueden variar según los materiales finales de cada joya.",
       "tips": [
-        { "title": "Guárdala aparte", "text": "Conserva cada pieza en una bolsa suave o estuche para reducir roces y enredos." },
-        { "title": "Evita el contacto innecesario", "text": "Quítatela antes de aplicar perfumes, cremas o productos de limpieza." },
-        { "title": "Límpiala con delicadeza", "text": "Usa un paño suave y seco. Por el tejido y los materiales de cada pieza, consulta a GENOS antes de usar líquidos o métodos de limpieza." }
+        {
+          "title": "Guárdala aparte",
+          "text": "Conserva cada pieza en una bolsa suave o estuche para reducir roces y enredos."
+        },
+        {
+          "title": "Evita el contacto innecesario",
+          "text": "Quítatela antes de aplicar perfumes, cremas o productos de limpieza."
+        },
+        {
+          "title": "Límpiala con delicadeza",
+          "text": "Usa un paño suave y seco. Por el tejido y los materiales de cada pieza, consulta a GENOS antes de usar líquidos o métodos de limpieza."
+        }
       ]
     },
     "contact": {
