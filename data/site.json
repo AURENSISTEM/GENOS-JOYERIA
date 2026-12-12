@@ -136,7 +136,7 @@
   },
   "promotion": {
     "enabled": true,
-    "type": "coleccion",
+    "type": "evento",
     "title": "La niña más hermosa ",
     "body": "Acá podemos poner promociones y descuentos ",
     "image": "/assets/promotions/IMG_4879.jpeg",
@@ -145,7 +145,7 @@
     "buttonLink": "#catalogo",
     "startDate": "2026-12-01",
     "endDate": "2027-01-19",
-    "delaySeconds": 5,
+    "delaySeconds": 6,
     "frequencyDays": 1
   }
 }
