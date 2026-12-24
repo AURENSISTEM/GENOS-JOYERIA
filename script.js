@@ -14,7 +14,6 @@ let contactChannels = {
 
 const grid = document.querySelector("#product-grid");
 const searchInput = document.querySelector("#catalog-search");
-const resultsLabel = document.querySelector("#results-label");
 const emptyState = document.querySelector("#empty-state");
 const productDialog = document.querySelector("#product-dialog");
 const dialogContent = document.querySelector("#dialog-content");
@@ -166,7 +165,6 @@ async function loadProducts() {
     render();
   } catch {
     grid.innerHTML = `<div class="catalog-load-error"><strong>No pudimos cargar el catálogo.</strong><br />Abre esta página desde el sitio publicado o desde un servidor local para leer los productos administrados en el CMS.</div>`;
-    resultsLabel.textContent = "Catálogo sin cargar";
     grid.hidden = false;
     emptyState.hidden = true;
   }
@@ -196,9 +194,7 @@ function updateCounts() {
   }
   document.querySelector('[data-count="favorites"]').textContent = String(favorites.size).padStart(2, "0");
   const concepts = pieces.filter(piece => piece.isConcept).length;
-  const state = document.querySelector("#catalog-state");
   const note = document.querySelector("#catalog-footnote-text");
-  if (state) state.textContent = pieces.length === 0 ? "Colección en preparación" : concepts === pieces.length ? "Diseños conceptuales · disponibilidad por confirmar" : concepts ? "Piezas y diseños de referencia" : "Piezas de catálogo · consulta disponibilidad";
   if (note) note.textContent = concepts === pieces.length && pieces.length > 0
     ? "Estas piezas son referencias iniciales y no representan inventario disponible. Los materiales, medidas, precios y existencia se confirmarán antes del lanzamiento del catálogo."
     : "Las fichas presentan información de referencia y no incluyen compra en línea. Consulta por nuestros canales para confirmar materiales, medidas y disponibilidad.";
@@ -210,7 +206,6 @@ function render() {
   if (pieces.length === 0) {
     grid.replaceChildren();
     grid.hidden = true;
-    resultsLabel.textContent = "Primera colección en preparación";
     emptyState.innerHTML = `<span class="empty-flower">◇</span><h3>La colección GENOS llega en febrero</h3><p>Estamos preparando las primeras piezas. Muy pronto podrás descubrirlas aquí.</p>`;
     emptyState.hidden = false;
     return;
@@ -219,7 +214,6 @@ function render() {
       <div class="product-media"><button class="product-image-button" data-open-piece="${escapeHTML(piece.id)}" aria-label="Ver detalles de ${escapeHTML(piece.name)}">${productVisual(piece)}<span class="product-category">${escapeHTML(piece.categoryLabel)}</span></button><button class="favorite-button ${favorites.has(piece.id) ? "is-saved" : ""}" data-favorite="${escapeHTML(piece.id)}" aria-label="${favorites.has(piece.id) ? "Quitar de" : "Agregar a"} guardadas" aria-pressed="${favorites.has(piece.id)}">${favorites.has(piece.id) ? "★" : "☆"}</button></div>
       <div class="product-info"><div class="product-info-top"><h3>${escapeHTML(piece.name)}</h3><span class="product-code">${escapeHTML(piece.code)}</span></div>${formatPrice(piece.price) ? `<p class="product-price">${escapeHTML(formatPrice(piece.price))}</p>` : `<p class="product-price">Precio por confirmar</p>`}<p>${escapeHTML(piece.description)}</p><div class="product-actions"><button class="product-open" data-open-piece="${escapeHTML(piece.id)}">Ver detalles <span aria-hidden="true">↗</span></button><button class="product-add" data-cart-add="${escapeHTML(piece.id)}">Agregar al carrito <span aria-hidden="true">＋</span></button></div></div>
     </article>`).join("");
-  resultsLabel.textContent = `${shown.length} ${shown.length === 1 ? "pieza" : "piezas"} en el catálogo`;
   emptyState.hidden = shown.length !== 0;
   grid.hidden = shown.length === 0;
 }
