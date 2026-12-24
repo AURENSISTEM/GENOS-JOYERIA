@@ -214,6 +214,7 @@ function render() {
       <div class="product-media"><button class="product-image-button" data-open-piece="${escapeHTML(piece.id)}" aria-label="Ver detalles de ${escapeHTML(piece.name)}">${productVisual(piece)}<span class="product-category">${escapeHTML(piece.categoryLabel)}</span></button><button class="favorite-button ${favorites.has(piece.id) ? "is-saved" : ""}" data-favorite="${escapeHTML(piece.id)}" aria-label="${favorites.has(piece.id) ? "Quitar de" : "Agregar a"} guardadas" aria-pressed="${favorites.has(piece.id)}">${favorites.has(piece.id) ? "★" : "☆"}</button></div>
       <div class="product-info"><div class="product-info-top"><h3>${escapeHTML(piece.name)}</h3><span class="product-code">${escapeHTML(piece.code)}</span></div>${formatPrice(piece.price) ? `<p class="product-price">${escapeHTML(formatPrice(piece.price))}</p>` : `<p class="product-price">Precio por confirmar</p>`}<p>${escapeHTML(piece.description)}</p><div class="product-actions"><button class="product-open" data-open-piece="${escapeHTML(piece.id)}">Ver detalles <span aria-hidden="true">↗</span></button><button class="product-add" data-cart-add="${escapeHTML(piece.id)}">Agregar al carrito <span aria-hidden="true">＋</span></button></div></div>
     </article>`).join("");
+  grid.classList.toggle("is-single", shown.length === 1);
   emptyState.hidden = shown.length !== 0;
   grid.hidden = shown.length === 0;
 }
