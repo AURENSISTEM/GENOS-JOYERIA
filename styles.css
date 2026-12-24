@@ -448,3 +448,13 @@ a.contact-link:hover{transform:translateY(-3px);border-color:#8e907f;box-shadow:
 .cart-whatsapp{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}
 .cart-whatsapp .button{min-height:44px;padding:0 12px;text-align:center;font-size:8px;letter-spacing:.05em;text-decoration:none;box-shadow:none}
 @media(max-width:480px){.cart-line{grid-template-columns:minmax(0,1fr) auto;gap:8px}.cart-remove{grid-column:1;justify-self:start}.cart-whatsapp{grid-template-columns:1fr}.product-actions{align-items:stretch}.product-actions>*{flex:1;justify-content:center}}
+
+/* Keep the consultation cart beside the mobile menu and in the desktop header. */
+.site-header{grid-template-columns:1fr auto auto auto}
+.cart-open[hidden]{display:none}
+.header-cart{position:relative;justify-self:center;width:40px;height:40px;margin:0;padding:8px;border:0;border-radius:50%;background:transparent;color:var(--cocoa);cursor:pointer;transition:background .2s,color .2s}
+.header-cart:hover{background:rgba(163,168,142,.18);color:var(--olive)}
+.header-cart svg{display:block;width:22px;height:22px}
+.header-cart .cart-count{position:absolute;top:1px;right:0;min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;border:1px solid var(--ivory);border-radius:50%;background:var(--olive);color:#fff;font-size:9px;font-weight:600;line-height:1}
+.header-cart:focus-visible{outline:2px solid var(--gold-dark);outline-offset:3px}
+@media(min-width:761px) and (max-width:900px){.site-header{padding-inline:24px}.main-nav{gap:18px}.main-nav a{font-size:10px}.header-cta{font-size:9px}}
