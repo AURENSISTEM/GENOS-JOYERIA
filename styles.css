@@ -486,3 +486,4 @@ a.contact-link:hover{transform:translateY(-3px);border-color:#8e907f;box-shadow:
   .filter-chip{padding-inline:10px}
 }
 @media(prefers-reduced-motion:reduce){.site-header .cart-open.header-cart{transition:none}.category-filter{scroll-behavior:auto}}
+.product-grid.is-single{grid-template-columns:minmax(0,min(100%,560px));justify-content:center}
