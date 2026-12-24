@@ -18,6 +18,9 @@ const resultsLabel = document.querySelector("#results-label");
 const emptyState = document.querySelector("#empty-state");
 const productDialog = document.querySelector("#product-dialog");
 const dialogContent = document.querySelector("#dialog-content");
+const cartDialog = document.querySelector("#cart-dialog");
+const cartContent = document.querySelector("#cart-content");
+const cartButton = document.querySelector("#cart-open");
 const careDialog = document.querySelector("#care-dialog");
 const toast = document.querySelector("#toast");
 const contactLinks = document.querySelector("#contact-links");
@@ -30,7 +33,9 @@ const quickContact = document.querySelector("#quick-contact");
 const quickContactMobileToggle = document.querySelector("#quick-contact-mobile-toggle");
 const quickContactItems = document.querySelector("#quick-contact-items");
 const favoriteKey = "genos-catalog-favorites-v1";
+const cartKey = "genos-consultation-cart-v1";
 let favorites = readFavorites();
+let cart = readCart();
 let activeFilter = "all";
 let toastTimer;
 
@@ -43,6 +48,15 @@ function readFavorites() {
 }
 function saveFavorites() {
   try { localStorage.setItem(favoriteKey, JSON.stringify([...favorites])); } catch { /* storage may be unavailable in local preview */ }
+}
+function readCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
+    return Array.isArray(saved) ? saved.filter(item => item && typeof item.id === "string" && Number.isInteger(item.quantity) && item.quantity > 0) : [];
+  } catch { return []; }
+}
+function saveCart() {
+  try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch { /* storage may be unavailable in local preview */ }
 }
 function beadMarkup(piece) {
   const beads = [];
@@ -146,6 +160,8 @@ async function loadProducts() {
     const data = await response.json();
     pieces = normalizeProducts(data.products);
     favorites = new Set([...favorites].filter(id => pieces.some(piece => piece.id === id)));
+    cart = cart.filter(item => pieces.some(piece => piece.id === item.id));
+    saveCart();
     saveFavorites();
     render();
   } catch {
@@ -189,6 +205,7 @@ function updateCounts() {
 }
 function render() {
   updateCounts();
+  renderCart();
   const shown = visiblePieces();
   if (pieces.length === 0) {
     grid.replaceChildren();
@@ -200,11 +217,53 @@ function render() {
   }
   grid.innerHTML = shown.map((piece, index) => `<article class="product-card" style="animation-delay:${index * 55}ms">
       <div class="product-media"><button class="product-image-button" data-open-piece="${escapeHTML(piece.id)}" aria-label="Ver detalles de ${escapeHTML(piece.name)}">${productVisual(piece)}<span class="product-category">${escapeHTML(piece.categoryLabel)}</span></button><button class="favorite-button ${favorites.has(piece.id) ? "is-saved" : ""}" data-favorite="${escapeHTML(piece.id)}" aria-label="${favorites.has(piece.id) ? "Quitar de" : "Agregar a"} guardadas" aria-pressed="${favorites.has(piece.id)}">${favorites.has(piece.id) ? "★" : "☆"}</button></div>
-      <div class="product-info"><div class="product-info-top"><h3>${escapeHTML(piece.name)}</h3><span class="product-code">${escapeHTML(piece.code)}</span></div>${formatPrice(piece.price) ? `<p class="product-price">${escapeHTML(formatPrice(piece.price))}</p>` : ""}<p>${escapeHTML(piece.description)}</p><button class="product-open" data-open-piece="${escapeHTML(piece.id)}">Ver detalles <span aria-hidden="true">↗</span></button></div>
+      <div class="product-info"><div class="product-info-top"><h3>${escapeHTML(piece.name)}</h3><span class="product-code">${escapeHTML(piece.code)}</span></div>${formatPrice(piece.price) ? `<p class="product-price">${escapeHTML(formatPrice(piece.price))}</p>` : `<p class="product-price">Precio por confirmar</p>`}<p>${escapeHTML(piece.description)}</p><div class="product-actions"><button class="product-open" data-open-piece="${escapeHTML(piece.id)}">Ver detalles <span aria-hidden="true">↗</span></button><button class="product-add" data-cart-add="${escapeHTML(piece.id)}">Agregar al carrito <span aria-hidden="true">＋</span></button></div></div>
     </article>`).join("");
   resultsLabel.textContent = `${shown.length} ${shown.length === 1 ? "pieza" : "piezas"} en el catálogo`;
   emptyState.hidden = shown.length !== 0;
   grid.hidden = shown.length === 0;
+}
+function cartCount() { return cart.reduce((total, item) => total + item.quantity, 0); }
+function cartTotals() {
+  const rows = cart.map(item => ({ item, piece: pieces.find(piece => piece.id === item.id) })).filter(row => row.piece);
+  const hasUnknownPrice = rows.some(row => row.piece.price === null);
+  const subtotal = rows.reduce((total, row) => total + (row.piece.price || 0) * row.item.quantity, 0);
+  return { rows, hasUnknownPrice, subtotal };
+}
+function renderCart() {
+  if (!cartButton || !cartContent) return;
+  const { rows, hasUnknownPrice, subtotal } = cartTotals();
+  const count = cartCount();
+  cartButton.hidden = pieces.length === 0;
+  cartButton.querySelector("[data-cart-count]").textContent = String(count);
+  cartButton.setAttribute("aria-label", `Carrito de consulta, ${count} ${count === 1 ? "pieza" : "piezas"}`);
+  if (!rows.length) {
+    cartContent.innerHTML = `<div class="cart-empty"><span aria-hidden="true">◇</span><h3>Tu carrito está vacío</h3><p>Agrega las piezas que quieres consultar y te ayudamos por WhatsApp.</p><button class="button button-outline" type="button" data-cart-close>Seguir explorando</button></div>`;
+    return;
+  }
+  cartContent.innerHTML = `<div class="cart-lines">${rows.map(({ item, piece }) => `<article class="cart-line"><div class="cart-line-info"><h3>${escapeHTML(piece.name)}</h3><p>Ref. ${escapeHTML(piece.code)} · ${piece.price === null ? "Precio por confirmar" : escapeHTML(formatPrice(piece.price))}</p></div><div class="cart-quantity" aria-label="Cantidad de ${escapeHTML(piece.name)}"><button type="button" data-cart-action="decrease" data-cart-id="${escapeHTML(piece.id)}" aria-label="Disminuir cantidad de ${escapeHTML(piece.name)}">−</button><span>${item.quantity}</span><button type="button" data-cart-action="increase" data-cart-id="${escapeHTML(piece.id)}" aria-label="Aumentar cantidad de ${escapeHTML(piece.name)}">+</button></div><button class="cart-remove" type="button" data-cart-action="remove" data-cart-id="${escapeHTML(piece.id)}">Quitar</button></article>`).join("")}</div><div class="cart-total"><span>${hasUnknownPrice ? "Subtotal de precios publicados" : "Subtotal"}</span><strong>${escapeHTML(formatPrice(subtotal))}${hasUnknownPrice ? "*" : ""}</strong></div>${hasUnknownPrice ? `<p class="cart-note">*Confirmaremos los precios pendientes y la disponibilidad por WhatsApp.</p>` : ""}<div class="cart-whatsapp">${(Array.isArray(contactChannels.whatsapp) ? contactChannels.whatsapp : [contactChannels.whatsapp]).filter(phone => getWhatsAppHref(phone)).map((phone, index) => `<a class="button button-dark" target="_blank" rel="noopener noreferrer" href="${cartWhatsAppHref(phone)}">Consultar por WhatsApp · Línea ${index + 1}</a>`).join("")}</div>`;
+}
+function cartWhatsAppHref(phone) {
+  const { rows, hasUnknownPrice, subtotal } = cartTotals();
+  const items = rows.map(({ item, piece }) => `- ${piece.name} (${piece.code}) x${item.quantity} — ${piece.price === null ? "precio por confirmar" : formatPrice(piece.price * item.quantity)}`).join("\n");
+  const total = hasUnknownPrice ? `Subtotal de precios publicados: ${formatPrice(subtotal)}. Hay precios por confirmar.` : `Subtotal: ${formatPrice(subtotal)}.`;
+  const message = `Hola GENOS, quisiera consultar por estas piezas:\n\n${items}\n\n${total}\nPor favor confirmen disponibilidad, talla y opciones de entrega.`;
+  return `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`;
+}
+function addToCart(id) {
+  if (!pieces.some(piece => piece.id === id)) return;
+  const existing = cart.find(item => item.id === id);
+  if (existing) existing.quantity += 1;
+  else cart.push({ id, quantity: 1 });
+  saveCart(); renderCart(); showToast("Pieza agregada al carrito de consulta.");
+}
+function updateCart(id, action) {
+  const item = cart.find(entry => entry.id === id);
+  if (!item) return;
+  if (action === "increase") item.quantity += 1;
+  if (action === "decrease") item.quantity -= 1;
+  if (action === "remove" || item.quantity < 1) cart = cart.filter(entry => entry.id !== id);
+  saveCart(); renderCart();
 }
 function showToast(message) {
   toast.textContent = message;
@@ -548,13 +607,13 @@ function openPiece(id) {
     : "Ficha de catálogo sin compra en línea. Consulta por nuestros canales para confirmar materiales, medidas y disponibilidad.";
   const details = [piece.materials, piece.measurements, piece.differentiator].filter(Boolean);
   const price = formatPrice(piece.price);
-  dialogContent.innerHTML = `<div class="dialog-art">${productVisual(piece, true)}</div><div class="dialog-copy"><p class="eyebrow"><span class="eyebrow-line"></span>${escapeHTML(piece.categoryLabel)}</p><h2 id="dialog-title">${escapeHTML(piece.name)}</h2><p class="product-code">REFERENCIA ${escapeHTML(piece.code)}</p>${price ? `<strong class="dialog-price">${escapeHTML(price)}</strong>` : ""}<p>${escapeHTML(piece.description)}</p><ul class="detail-list">${details.map(detail => `<li>${escapeHTML(detail)}</li>`).join("")}</ul><div class="dialog-reference">${referenceNote}</div><button class="product-open copy-reference" data-copy="${escapeHTML(piece.id)}">Copiar referencia <span aria-hidden="true">↗</span></button></div>`;
+  dialogContent.innerHTML = `<div class="dialog-art">${productVisual(piece, true)}</div><div class="dialog-copy"><p class="eyebrow"><span class="eyebrow-line"></span>${escapeHTML(piece.categoryLabel)}</p><h2 id="dialog-title">${escapeHTML(piece.name)}</h2><p class="product-code">REFERENCIA ${escapeHTML(piece.code)}</p>${price ? `<strong class="dialog-price">${escapeHTML(price)}</strong>` : `<strong class="dialog-price">Precio por confirmar</strong>`}<p>${escapeHTML(piece.description)}</p><ul class="detail-list">${details.map(detail => `<li>${escapeHTML(detail)}</li>`).join("")}</ul><div class="dialog-reference">${referenceNote}</div><div class="product-actions"><button class="product-open copy-reference" data-copy="${escapeHTML(piece.id)}">Copiar referencia <span aria-hidden="true">↗</span></button><button class="product-add" data-cart-add="${escapeHTML(piece.id)}">Agregar al carrito <span aria-hidden="true">＋</span></button></div></div>`;
   productDialog.showModal();
   document.body.classList.add("dialog-open");
 }
 function closeDialog(dialog) {
   dialog.close();
-  if (!productDialog.open && !careDialog.open) document.body.classList.remove("dialog-open");
+  if (![productDialog, careDialog, cartDialog].some(openDialog => openDialog.open)) document.body.classList.remove("dialog-open");
 }
 async function copyReference(id) {
   const piece = pieces.find(item => item.id === id);
@@ -582,6 +641,8 @@ document.querySelectorAll(".filter-chip").forEach(button => button.addEventListe
 }));
 searchInput.addEventListener("input", render);
 grid.addEventListener("click", event => {
+  const addButton = event.target.closest("[data-cart-add]");
+  if (addButton) { addToCart(addButton.dataset.cartAdd); return; }
   const favoriteButton = event.target.closest("[data-favorite]");
   if (favoriteButton) {
     const id = favoriteButton.dataset.favorite;
@@ -595,9 +656,18 @@ grid.addEventListener("keydown", event => {
   if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-open-piece]")) { event.preventDefault(); openPiece(event.target.dataset.openPiece); }
 });
 dialogContent.addEventListener("click", event => {
+  const addButton = event.target.closest("[data-cart-add]");
+  if (addButton) { addToCart(addButton.dataset.cartAdd); closeDialog(productDialog); return; }
   const copyButton = event.target.closest("[data-copy]");
   if (copyButton) copyReference(copyButton.dataset.copy);
 });
+cartButton.addEventListener("click", () => { renderCart(); cartDialog.showModal(); document.body.classList.add("dialog-open"); });
+cartContent.addEventListener("click", event => {
+  if (event.target.closest("[data-cart-close]")) { closeDialog(cartDialog); return; }
+  const action = event.target.closest("[data-cart-action]");
+  if (action) updateCart(action.dataset.cartId, action.dataset.cartAction);
+});
+cartDialog.querySelector(".dialog-close").addEventListener("click", () => closeDialog(cartDialog));
 document.querySelector("#reset-filters").addEventListener("click", () => {
   activeFilter = "all"; searchInput.value = "";
   document.querySelectorAll(".filter-chip").forEach(chip => { const selected = chip.dataset.filter === "all"; chip.classList.toggle("is-active", selected); chip.setAttribute("aria-pressed", String(selected)); });
@@ -623,9 +693,9 @@ document.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !quickWhatsAppOptions.hidden) setQuickWhatsAppOpen(false);
 });
-for (const dialog of [productDialog, careDialog]) {
+for (const dialog of [productDialog, careDialog, cartDialog]) {
   dialog.addEventListener("click", event => { if (event.target === dialog) closeDialog(dialog); });
-  dialog.addEventListener("close", () => { if (!productDialog.open && !careDialog.open) document.body.classList.remove("dialog-open"); });
+  dialog.addEventListener("close", () => { if (![productDialog, careDialog, cartDialog].some(openDialog => openDialog.open)) document.body.classList.remove("dialog-open"); });
 }
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
