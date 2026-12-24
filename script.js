@@ -234,7 +234,7 @@ function renderCart() {
   if (!cartButton || !cartContent) return;
   const { rows, hasUnknownPrice, subtotal } = cartTotals();
   const count = cartCount();
-  cartButton.hidden = pieces.length === 0;
+  cartButton.hidden = false;
   cartButton.querySelector("[data-cart-count]").textContent = String(count);
   cartButton.setAttribute("aria-label", `Carrito de consulta, ${count} ${count === 1 ? "pieza" : "piezas"}`);
   if (!rows.length) {
